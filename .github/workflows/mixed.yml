@@ -2,11 +2,11 @@ name: mixed
 on: [push]
 jobs:
   a-self-hosted:
-    runs-on: "self-hosted"        # deve virar var (tinha aspas duplas)
+    runs-on: ${{ vars.WORKFLOW_RUNNER }}        # deve virar var (tinha aspas duplas)
     steps:
       - run: echo a
   b-arc:
-    runs-on: k8s1-arc-runners      # deve virar var
+    runs-on: ${{ vars.WORKFLOW_RUNNER }}      # deve virar var
     steps:
       - run: echo b
   c-hosted:
