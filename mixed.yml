@@ -1,0 +1,19 @@
+name: mixed
+on: [push]
+jobs:
+  a-self-hosted:
+    runs-on: "self-hosted"        # deve virar var (tinha aspas duplas)
+    steps:
+      - run: echo a
+  b-arc:
+    runs-on: k8s1-arc-runners      # deve virar var
+    steps:
+      - run: echo b
+  c-hosted:
+    runs-on: ubuntu-22.04          # NAO deve mudar
+    steps:
+      - run: echo c
+  d-already-done:
+    runs-on: ${{ vars.WORKFLOW_RUNNER }}   # ja convertido, deve ficar igual (idempotencia)
+    steps:
+      - run: echo d
